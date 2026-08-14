@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Solis Advisory - Elite Real Estate &amp; Legal Advisory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#dee2f6",
+                        "surface-container": "#181f31",
+                        "secondary-fixed": "#ffe088",
+                        "primary": "#c2c6da",
+                        "surface-container-high": "#232a3c",
+                        "surface-variant": "#2d3448",
+                        "on-error": "#690005",
+                        "outline-variant": "#46464c",
+                        "on-secondary-fixed": "#241a00",
+                        "tertiary-fixed": "#ffdea5",
+                        "surface": "#0c1324",
+                        "surface-container-highest": "#2d3448",
+                        "secondary": "#e9c349",
+                        "tertiary-fixed-dim": "#e9c176",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-container": "#170e00",
+                        "background": "#0c1324",
+                        "on-tertiary-container": "#987734",
+                        "on-secondary": "#3c2f00",
+                        "inverse-primary": "#595e6f",
+                        "error": "#ffb4ab",
+                        "primary-container": "#0a0f1d",
+                        "outline": "#909096",
+                        "on-primary": "#2b303f",
+                        "on-tertiary-fixed": "#261900",
+                        "surface-container-low": "#141b2d",
+                        "inverse-surface": "#dbe2fb",
+                        "on-surface": "#dbe2fb",
+                        "surface-bright": "#32394c",
+                        "on-background": "#dbe2fb",
+                        "secondary-fixed-dim": "#e9c349",
+                        "primary-fixed-dim": "#c2c6da",
+                        "on-tertiary": "#412d00",
+                        "on-secondary-fixed-variant": "#574500",
+                        "error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#5d4201",
+                        "surface-dim": "#0c1324",
+                        "inverse-on-surface": "#293043",
+                        "tertiary": "#e9c176",
+                        "surface-tint": "#c2c6da",
+                        "on-primary-container": "#777b8d",
+                        "on-primary-fixed": "#161b2a",
+                        "on-surface-variant": "#c6c6cc",
+                        "on-secondary-container": "#342800",
+                        "secondary-container": "#af8d11",
+                        "on-primary-fixed-variant": "#424657",
+                        "surface-container-lowest": "#070e1f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "grid-cols-mobile": "4",
+                        "margin-mobile": "20px",
+                        "gutter": "24px",
+                        "unit": "8px",
+                        "grid-cols-desktop": "12",
+                        "margin-desktop": "80px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Plus Jakarta Sans"],
+                        "title-sm": ["Plus Jakarta Sans"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "headline-md": ["Playfair Display"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.15em", "fontWeight": "500" }],
+                        "title-sm": ["14px", { "lineHeight": "1.5", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "display-lg-mobile": ["40px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "display-lg": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.7", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .arch-grid-bg {
+            background-image: 
+                linear-gradient(to right, rgba(212, 175, 55, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(212, 175, 55, 0.05) 1px, transparent 1px);
+            background-size: 80px 80px;
+        }
+        .arch-border { border: 1px solid rgba(212, 175, 55, 0.2); }
+        .arch-border-b { border-bottom: 1px solid rgba(212, 175, 55, 0.2); }
+        .arch-border-t { border-top: 1px solid rgba(212, 175, 55, 0.2); }
+        .arch-border-l { border-left: 1px solid rgba(212, 175, 55, 0.2); }
+        .arch-border-r { border-right: 1px solid rgba(212, 175, 55, 0.2); }
+        
+        .corner-bracket {
+            position: relative;
+        }
+        .corner-bracket::before, .corner-bracket::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            border-color: #D4AF37;
+            border-style: solid;
+            pointer-events: none;
+            z-index: 10;
+        }
+        .corner-bracket-tl::before { top: 0; left: 0; border-width: 1px 0 0 1px; }
+        .corner-bracket-tr::before { top: 0; right: 0; border-width: 1px 1px 0 0; }
+        .corner-bracket-bl::after { bottom: 0; left: 0; border-width: 0 0 1px 1px; }
+        .corner-bracket-br::after { bottom: 0; right: 0; border-width: 0 1px 1px 0; }
+        
+        .corner-brackets-all::before { top: -4px; left: -4px; border-width: 1px 0 0 1px; }
+        .corner-brackets-all::after { bottom: -4px; right: -4px; border-width: 0 1px 1px 0; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen relative arch-grid-bg selection:bg-secondary selection:text-on-secondary">
+<!-- TopNavBar -->
+<nav class="bg-background dark:bg-background docked full-width top-0 border-b border-secondary/20 flat no shadows flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-6 max-w-none z-50 sticky">
+<div class="text-title-sm font-title-sm tracking-[0.2em] text-on-background dark:text-on-background uppercase">
+            SOLIS ADVISORY
+        </div>
+<div class="hidden md:flex space-x-8">
+<a class="text-secondary font-semibold border-b border-secondary pb-1 text-label-caps font-label-caps hover:bg-surface-container-high transition-all duration-300" href="#">Investments</a>
+<a class="text-on-surface-variant font-label-caps hover:text-secondary transition-colors hover:bg-surface-container-high transition-all duration-300 pb-1" href="#">Legal Services</a>
+<a class="text-on-surface-variant font-label-caps hover:text-secondary transition-colors hover:bg-surface-container-high transition-all duration-300 pb-1" href="#">About</a>
+</div>
+<div class="hidden md:block">
+<button class="bg-secondary text-on-secondary px-6 py-2 text-label-caps font-label-caps uppercase tracking-widest hover:bg-surface-container-high hover:text-secondary transition-all duration-300 border border-secondary">
+                Contact
+            </button>
+</div>
+</nav>
+<!-- Blueprint Overlay Guides -->
+<div class="fixed inset-0 pointer-events-none z-0 hidden md:block">
+<div class="absolute left-[80px] top-0 bottom-0 arch-border-l"></div>
+<div class="absolute right-[80px] top-0 bottom-0 arch-border-r"></div>
+<div class="absolute left-1/2 top-0 bottom-0 arch-border-l"></div>
+</div>
+<!-- Hero Section -->
+<section class="relative min-h-[90vh] flex flex-col justify-center px-margin-mobile md:px-margin-desktop py-24 md:py-32 z-10">
+<div class="absolute top-4 right-margin-desktop text-label-caps font-label-caps text-secondary/60 hidden md:block">
+            LAT 41.0082° N / LON 28.9784° E
+        </div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
+<div class="md:col-span-7 flex flex-col items-start pr-0 md:pr-12">
+<div class="text-label-caps font-label-caps text-secondary mb-6 flex items-center gap-2 uppercase tracking-widest">
+<span class="w-8 h-[1px] bg-secondary"></span>
+                    Premium Asset Acquisition
+                </div>
+<h1 class="text-display-lg-mobile md:text-display-lg font-display-lg-mobile md:font-display-lg text-on-background mb-8 leading-tight">
+                    Seamless Cross-Border Real Estate Investment &amp; Legal Advisory
+                </h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant mb-12 max-w-2xl border-l border-secondary/30 pl-6">
+                    Navigating global real estate portfolios with uncompromising structural legal security and streamlined citizenship by investment pathways.
+                </p>
+<div class="flex flex-col sm:flex-row gap-6 w-full sm:w-auto">
+<a class="bg-secondary text-on-secondary px-8 py-4 text-label-caps font-label-caps uppercase tracking-widest text-center hover:bg-transparent hover:text-secondary border border-secondary transition-colors duration-300" href="#consultation">
+                        Schedule Private Consultation
+                    </a>
+<a class="bg-transparent text-on-background px-8 py-4 text-label-caps font-label-caps uppercase tracking-widest text-center border border-secondary/50 hover:border-secondary hover:text-secondary transition-colors duration-300" href="#services">
+                        Explore Investment Thresholds
+                    </a>
+</div>
+</div>
+<div class="md:col-span-5 mt-16 md:mt-0 relative">
+<div class="relative aspect-[4/5] corner-bracket corner-bracket-tl corner-bracket-tr corner-bracket-bl corner-bracket-br p-2 arch-border bg-surface-container-low">
+<img alt="Luxury waterfront real estate property at sunset in Istanbul, featuring a modern architectural design with large glass windows and an infinity pool reflecting the skyline." class="w-full h-full object-cover filter brightness-90 contrast-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoQr2dJmq75x_7Dbrm8repCQ_MYVkB4Q8UUsq08_yXUQZIW1HUNb9Hol8oJux_AnsqlQpxs66qeARiJNES7l2vMbL5w5TFXtA_7VIog343uo5jbE6wVhHdTTQvfywFZp6Vyan2mD5l4L_Md11b2rttNwLF-iXfC3W3mC1aiNBciiqI2l2t4eM3ldGb-UTGwMwr5KHnfx_mdS9LCUr__oIp0Ns6GL_cGxU4r7U_NL9yxycZfL9GmQe3BQ"/>
+<div class="absolute bottom-6 right-6 text-label-caps font-label-caps text-secondary bg-background/80 backdrop-blur-sm px-3 py-1 border border-secondary/30">
+                        ISTANBUL PORTFOLIO
+                    </div>
+</div>
+</div>
+</div>
+</section>
+<!-- About / Metrics Section -->
+<section class="px-margin-mobile md:px-margin-desktop py-24 bg-surface-container-low arch-border-t arch-border-b relative z-10">
+<div class="absolute top-4 left-4 text-secondary/50"><span class="material-symbols-outlined" style="font-size: 16px;">add</span></div>
+<div class="absolute top-4 right-4 text-secondary/50"><span class="material-symbols-outlined" style="font-size: 16px;">add</span></div>
+<div class="absolute bottom-4 left-4 text-secondary/50"><span class="material-symbols-outlined" style="font-size: 16px;">add</span></div>
+<div class="absolute bottom-4 right-4 text-secondary/50"><span class="material-symbols-outlined" style="font-size: 16px;">add</span></div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<div class="md:col-span-4 flex flex-col justify-between">
+<h2 class="text-headline-md font-headline-md text-on-background mb-8">
+                    Architecting Secure Global Mobility
+                </h2>
+<p class="text-body-md font-body-md text-on-surface-variant">
+                    Solis Advisory merges elite real estate curation with rigorous legal oversight, ensuring high-net-worth individuals navigate international property acquisition and citizenship programs with absolute discretion and precision.
+                </p>
+</div>
+<div class="md:col-span-1 hidden md:block"></div>
+<div class="md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-8 mt-12 md:mt-0">
+<div class="arch-border p-8 bg-background relative group hover:bg-surface-container transition-colors duration-500">
+<div class="text-secondary mb-4"><span class="material-symbols-outlined" style="font-size: 32px; font-variation-settings: 'FILL' 0;">real_estate_agent</span></div>
+<div class="text-headline-md font-headline-md text-on-background mb-2">US$ 400k+</div>
+<div class="text-label-caps font-label-caps text-on-surface-variant uppercase tracking-wider">Minimum Citizenship Threshold</div>
+</div>
+<div class="arch-border p-8 bg-background relative group hover:bg-surface-container transition-colors duration-500">
+<div class="text-secondary mb-4"><span class="material-symbols-outlined" style="font-size: 32px; font-variation-settings: 'FILL' 0;">gavel</span></div>
+<div class="text-headline-md font-headline-md text-on-background mb-2">100%</div>
+<div class="text-label-caps font-label-caps text-on-surface-variant uppercase tracking-wider">Legal &amp; Escrow Security</div>
+</div>
+<div class="arch-border p-8 bg-background relative group hover:bg-surface-container transition-colors duration-500 sm:col-span-2">
+<div class="text-secondary mb-4"><span class="material-symbols-outlined" style="font-size: 32px; font-variation-settings: 'FILL' 0;">diamond</span></div>
+<div class="text-headline-md font-headline-md text-on-background mb-2">Bespoke</div>
+<div class="text-label-caps font-label-caps text-on-surface-variant uppercase tracking-wider">Portfolio Matching &amp; Curation</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Founding Partners Section -->
+<section class="px-margin-mobile md:px-margin-desktop py-32 relative z-10">
+<div class="flex justify-between items-end mb-16 border-b border-secondary/20 pb-6">
+<h2 class="text-headline-md font-headline-md text-on-background">Executive Leadership</h2>
+<div class="text-label-caps font-label-caps text-secondary hidden sm:block">EST. 2024 / ISTANBUL</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8">
+<!-- Partner 1 -->
+<div class="group">
+<div class="relative aspect-[3/4] mb-6 arch-border p-2 bg-surface-container-low overflow-hidden">
+<img alt="Professional portrait of a confident woman in a tailored dark grey business suit, standing in a modern, brightly lit corporate office environment with floor-to-ceiling windows." class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWclmrOyd-f9EXO52tOFJnvxqTDqwnhqJHbrBKUCKnWd4WcGN9gcVx8bzeGxcBBLBWvIvK_5oKW2Cpf9952XVJTYiaS3IdMGzHrb3QsTrgCFUwstNs-D90ybzo_2hrGlzgU8F_ISOqzkIACTG8eXCnslz86ZAhKyBK6cbuE8pqG86jpRVJxR4K7gIGIO3HYo9YvRmDMRIIM6-5AOGUVDFkteuTSuQ435Tvuj-c3bGuG2Ik2iD1zXPtjg"/>
+<div class="absolute inset-0 bg-background/20 group-hover:bg-transparent transition-all duration-700"></div>
+</div>
+<h3 class="text-title-sm font-title-sm text-on-background tracking-widest uppercase mb-2">Hacer</h3>
+<p class="text-label-caps font-label-caps text-secondary mb-4">Founding Partner – Legal &amp; Citizenship</p>
+<div class="w-full h-[1px] bg-secondary/20 mb-4"></div>
+<p class="text-body-md font-body-md text-on-surface-variant text-sm">
+                    Directing comprehensive legal frameworks and regulatory compliance for cross-border asset acquisition and citizenship-by-investment programs.
+                </p>
+</div>
+<!-- Partner 2 -->
+<div class="group">
+<div class="relative aspect-[3/4] mb-6 arch-border p-2 bg-surface-container-low overflow-hidden">
+<img alt="Professional portrait of a well-dressed man in a sharp black three-piece suit and tie, against a dark, minimalist studio background, exuding authority and trust." class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPWmVo10dZyuOrOzeGuUl348K2kGZ25zhIPEw67wUhrcjX3NospcS5uTyebE7l7P2EvvSuiwPRCuat8F71OtZuKlxlKbdw764YBfQgk5433euk3O4lKmkTd-qIcU4flMAKpD1T8FJWH1tqEx04fJUNVam4re00swNe1tA0jR9s6HFoHqQuAl426uHCUsPAiH77OEBJ1X5nD_5uBu6gEhtEMIJ6n9I4bNSuTPpGg9W1alYioi33iuGZ-CQrZyKkPBJzIvc"/>
+<div class="absolute inset-0 bg-background/20 group-hover:bg-transparent transition-all duration-700"></div>
+</div>
+<h3 class="text-title-sm font-title-sm text-on-background tracking-widest uppercase mb-2">Selim</h3>
+<p class="text-label-caps font-label-caps text-secondary mb-4">Founding Partner – Client Relations &amp; Acquisitions</p>
+<div class="w-full h-[1px] bg-secondary/20 mb-4"></div>
+<p class="text-body-md font-body-md text-on-surface-variant text-sm">
+                    Curating high-yield real estate portfolios and maintaining exclusive relationships with ultra-high-net-worth investors globally.
+                </p>
+</div>
+<!-- Partner 3 -->
+<div class="group">
+<div class="relative aspect-[3/4] mb-6 arch-border p-2 bg-surface-container-low overflow-hidden">
+<img alt="Professional portrait of a confident man with a beard, wearing a dark navy suit and light blue tie, standing in a sophisticated, modern office setting with warm ambient lighting." class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-og3rN09RicAQKxGPIFQfoSTUNLVKON6D2UVMlHDFJZQDzs_N6okTSwnxNjMnKDFpeBT3fxkepvxMZhrayIRcl-1z5qua7tGPW9BasNUMhk6ZdJ1t_C8HCgA7qK6IwLioIiznaK2oqCEM9_j12Zd-Yxfq-grb30pxqRxPhL1JbfTQ_zyA8arWH3huPl7ZNWD6c6_Nk4ntfC0sfY7X7lZdoPAV_hYLSQBbkxJCzwbawNabO6fMLVPcUW4mvCqGSctVn0g"/>
+<div class="absolute inset-0 bg-background/20 group-hover:bg-transparent transition-all duration-700"></div>
+</div>
+<h3 class="text-title-sm font-title-sm text-on-background tracking-widest uppercase mb-2">Emin</h3>
+<p class="text-label-caps font-label-caps text-secondary mb-4">Founding Partner – Media &amp; Brand Strategy</p>
+<div class="w-full h-[1px] bg-secondary/20 mb-4"></div>
+<p class="text-body-md font-body-md text-on-surface-variant text-sm">
+                    Architecting the firm's global presence and overseeing the strategic positioning of elite real estate assets in international markets.
+                </p>
+</div>
+</div>
+</section>
+<!-- Services Section -->
+<section class="px-margin-mobile md:px-margin-desktop py-24 bg-surface-container-low arch-border-t arch-border-b relative z-10" id="services">
+<div class="text-center mb-16">
+<h2 class="text-headline-md font-headline-md text-on-background mb-4">Core Competencies</h2>
+<div class="w-12 h-[1px] bg-secondary mx-auto"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-secondary/20 arch-border">
+<!-- Service 1 -->
+<div class="bg-background p-10 md:p-16 group hover:bg-surface-container-low transition-colors duration-500">
+<div class="text-secondary mb-6"><span class="material-symbols-outlined" style="font-size: 32px; font-variation-settings: 'FILL' 0;">public</span></div>
+<h3 class="text-title-sm font-title-sm text-on-background uppercase tracking-widest mb-4">Turkish Citizenship</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">
+                    End-to-end facilitation of the Turkish Citizenship by Investment program, ensuring compliance and expediting residency and passport acquisition through qualified real estate investments.
+                </p>
+</div>
+<!-- Service 2 -->
+<div class="bg-background p-10 md:p-16 group hover:bg-surface-container-low transition-colors duration-500">
+<div class="text-secondary mb-6"><span class="material-symbols-outlined" style="font-size: 32px; font-variation-settings: 'FILL' 0;">domain</span></div>
+<h3 class="text-title-sm font-title-sm text-on-background uppercase tracking-widest mb-4">High-Yield Property</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">
+                    Identification and acquisition of premium commercial and residential assets demonstrating strong capital appreciation potential and robust rental yields in strategic locations.
+                </p>
+</div>
+<!-- Service 3 -->
+<div class="bg-background p-10 md:p-16 group hover:bg-surface-container-low transition-colors duration-500">
+<div class="text-secondary mb-6"><span class="material-symbols-outlined" style="font-size: 32px; font-variation-settings: 'FILL' 0;">verified_user</span></div>
+<h3 class="text-title-sm font-title-sm text-on-background uppercase tracking-widest mb-4">Due Diligence &amp; Title Deed</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">
+                    Rigorous legal auditing of property histories, encumbrances, and zoning compliance, coupled with secure management of the title deed (Tapu) transfer process.
+                </p>
+</div>
+<!-- Service 4 -->
+<div class="bg-background p-10 md:p-16 group hover:bg-surface-container-low transition-colors duration-500">
+<div class="text-secondary mb-6"><span class="material-symbols-outlined" style="font-size: 32px; font-variation-settings: 'FILL' 0;">account_balance</span></div>
+<h3 class="text-title-sm font-title-sm text-on-background uppercase tracking-widest mb-4">Asset Management</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">
+                    Post-acquisition portfolio management, including tenant relations, property maintenance, and strategic divestment planning to maximize long-term investment returns.
+                </p>
+</div>
+</div>
+</section>
+<!-- Inquiry Section -->
+<section class="px-margin-mobile md:px-margin-desktop py-32 relative z-10" id="consultation">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-24">
+<div>
+<h2 class="text-headline-md font-headline-md text-on-background mb-6">Initiate Dialogue</h2>
+<p class="text-body-md font-body-md text-on-surface-variant mb-12">
+                    Confidential consultations regarding real estate acquisition, legal structuring, and citizenship pathways are available by appointment.
+                </p>
+<a class="inline-flex items-center gap-4 p-6 arch-border bg-surface-container-low hover:bg-surface-container transition-colors duration-300 w-full mb-8" href="https://wa.me/905459692025" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-secondary" style="font-size: 32px;">forum</span>
+<div>
+<div class="text-label-caps font-label-caps text-secondary mb-1">DIRECT COMMUNICATON</div>
+<div class="text-title-sm font-title-sm text-on-background">Connect on WhatsApp with Selim</div>
+<div class="text-body-md font-body-md text-on-surface-variant">+90 545 969 20 25</div>
+</div>
+</a>
+</div>
+<div class="bg-surface-container-low p-8 md:p-12 arch-border relative">
+<div class="absolute top-0 right-0 p-4 text-label-caps font-label-caps text-secondary/30">SECURE INQUIRY</div>
+<form class="space-y-8 mt-4">
+<div class="relative">
+<input class="w-full bg-transparent border-0 border-b border-secondary/30 focus:border-secondary focus:ring-0 text-on-background font-body-md py-2 px-0 transition-colors peer placeholder-transparent" id="name" placeholder="Full Name" required="" type="text"/>
+<label class="absolute left-0 -top-4 text-label-caps font-label-caps text-secondary/70 transition-all peer-placeholder-shown:text-body-md peer-placeholder-shown:text-on-surface-variant peer-placeholder-shown:top-2 peer-focus:-top-4 peer-focus:text-label-caps peer-focus:text-secondary" for="name">Full Name / Entity</label>
+</div>
+<div class="relative">
+<input class="w-full bg-transparent border-0 border-b border-secondary/30 focus:border-secondary focus:ring-0 text-on-background font-body-md py-2 px-0 transition-colors peer placeholder-transparent" id="email" placeholder="Email Address" required="" type="email"/>
+<label class="absolute left-0 -top-4 text-label-caps font-label-caps text-secondary/70 transition-all peer-placeholder-shown:text-body-md peer-placeholder-shown:text-on-surface-variant peer-placeholder-shown:top-2 peer-focus:-top-4 peer-focus:text-label-caps peer-focus:text-secondary" for="email">Official Email Address</label>
+</div>
+<div class="relative">
+<select class="w-full bg-transparent border-0 border-b border-secondary/30 focus:border-secondary focus:ring-0 text-on-background font-body-md py-2 px-0 appearance-none" id="budget">
+<option class="bg-background text-on-surface-variant" disabled="" selected="" value="">Select Investment Threshold</option>
+<option class="bg-background" value="400k-1m">$400,000 - $1,000,000 (Citizenship Tier)</option>
+<option class="bg-background" value="1m-5m">$1,000,000 - $5,000,000</option>
+<option class="bg-background" value="5m+">$5,000,000+</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-secondary">
+<span class="material-symbols-outlined" style="font-size: 20px;">arrow_drop_down</span>
+</div>
+</div>
+<div class="relative">
+<select class="w-full bg-transparent border-0 border-b border-secondary/30 focus:border-secondary focus:ring-0 text-on-background font-body-md py-2 px-0 appearance-none" id="contact_method">
+<option class="bg-background text-on-surface-variant" disabled="" selected="" value="">Preferred Contact Method</option>
+<option class="bg-background" value="email">Email</option>
+<option class="bg-background" value="whatsapp">WhatsApp</option>
+<option class="bg-background" value="phone">Phone Call</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-secondary">
+<span class="material-symbols-outlined" style="font-size: 20px;">arrow_drop_down</span>
+</div>
+</div>
+<button class="w-full bg-secondary text-on-secondary py-4 text-label-caps font-label-caps uppercase tracking-widest hover:bg-surface-container hover:text-secondary border border-secondary transition-colors duration-300 mt-8" type="submit">
+                        Submit Inquiry
+                    </button>
+</form>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-surface-container-lowest full-width bottom-0 border-t border-secondary/20 flat no shadows flex flex-col md:flex-row justify-between items-start md:items-center w-full px-margin-mobile md:px-margin-desktop py-12 space-y-8 md:space-y-0 relative z-10">
+<div class="flex flex-col space-y-4 max-w-md">
+<div class="text-label-caps font-label-caps text-secondary tracking-[0.2em]">
+                SOLIS ADVISORY
+            </div>
+<p class="text-label-caps font-label-caps text-on-surface-variant/70 leading-relaxed">
+                Solis Advisory provides real estate market guidance and legal advisory coordination. All investments subject to official valuation and regulatory review.
+            </p>
+<div class="text-label-caps font-label-caps text-on-surface-variant">
+                © 2024 SOLIS ADVISORY. ISTANBUL - 41.0082° N, 28.9784° E
+            </div>
+</div>
+<div class="flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-8">
+<a class="text-on-surface-variant hover:text-secondary transition-colors text-label-caps font-label-caps" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors text-label-caps font-label-caps" href="#">Terms of Service</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors text-label-caps font-label-caps" href="#">Disclaimer</a>
+</div>
+</footer>
+</body></html>
